@@ -1,49 +1,52 @@
-/*
- * |-------------------------------------------------
- * | Copyright © 2017 Colin But. All rights reserved.
- * |-------------------------------------------------
- */
 package com.mycompany.entapp.snowman.domain.model;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
+import jakarta.persistence.*;
+import java.io.Serializable;
 import java.util.Set;
 
 @Entity
-public class Client {
-
+@Table(name = "client")
+public class Client implements Serializable {
     @Id
-    @GeneratedValue
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "client_id")
+    private Long id;
 
-    @Column(name = "client_name", nullable = false)
-    private String clientName;
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "client")
+    @Column(name = "email", unique = true)
+    private String email;
+
+    @OneToMany(mappedBy = "client", fetch = FetchType.LAZY)
     private Set<Project> projects;
 
-    public int getId() {
+    // Constructors
+    public Client() {}
+
+    // Getters and Setters
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public String getClientName() {
-        return clientName;
+    public String getName() {
+        return name;
     }
 
-    public void setClientName(String clientName) {
-        this.clientName = clientName;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public Set<Project> getProjects() {
@@ -52,39 +55,5 @@ public class Client {
 
     public void setProjects(Set<Project> projects) {
         this.projects = projects;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        Client client = (Client) o;
-
-        return new EqualsBuilder()
-            .append(id, client.id)
-            .append(clientName, client.clientName)
-            .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-            .append(id)
-            .append(clientName)
-            .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this)
-            .append("id", id)
-            .append("clientName", clientName)
-            .toString();
     }
 }
