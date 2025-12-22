@@ -1,0 +1,57 @@
+spring:
+  # Security Configuration
+  security:
+    # Enable/disable default security headers
+    headers:
+      frame: false
+      xss: true
+      content-security-policy: true
+
+  # Performance and Caching Optimizations
+  cache:
+    type: caffeine  # Modern, high-performance caching
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+
+  # JPA Performance Tuning
+  jpa:
+    open-in-view: false  # Recommended for better performance
+    properties:
+      hibernate:
+        # Query optimization
+        jdbc:
+          batch_size: 50
+          fetch_size: 100
+        order_inserts: true
+        order_updates: true
+        batch_versioned_data: true
+
+# Java 21 Virtual Threads and Performance Tuning
+server:
+  tomcat:
+    threads:
+      max: 200  # Adjust based on your load
+      min-spare: 10
+  shutdown: graceful  # Graceful shutdown support
+
+# Actuator Endpoints for Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: 
+          - health
+          - metrics
+          - prometheus
+  health:
+    db:
+      enabled: true
+    defaults:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.springframework.web: INFO
