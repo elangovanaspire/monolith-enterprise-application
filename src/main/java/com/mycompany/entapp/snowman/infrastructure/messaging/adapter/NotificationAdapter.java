@@ -1,30 +1,20 @@
-/*
- * |-------------------------------------------------
- * | Copyright © 2018 Colin But. All rights reserved.
- * |-------------------------------------------------
- */
 package com.mycompany.entapp.snowman.infrastructure.messaging.adapter;
 
-import com.mycompany.entapp.snowman.infrastructure.messaging.NotificationPort;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.stereotype.Component;
 
+import java.io.Serializable;
+
 @Component
-public class NotificationAdapter implements NotificationPort {
+public class NotificationAdapter {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(NotificationAdapter.class);
+    private final JmsTemplate jmsTemplate;
 
-    @Autowired
-    @Qualifier("notificationJmsTemplate")
-    private JmsTemplate jmsTemplate;
+    public NotificationAdapter(JmsTemplate jmsTemplate) {
+        this.jmsTemplate = jmsTemplate;
+    }
 
-    @Override
-    public void broadcastUpdates(Object object) {
-        LOGGER.info("Sending object {} as update notification");
+    public void sendNotification(Serializable object) {
         jmsTemplate.convertAndSend(object);
     }
 }
