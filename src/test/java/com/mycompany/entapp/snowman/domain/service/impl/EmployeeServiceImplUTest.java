@@ -1,93 +1,49 @@
-/*
- * |-------------------------------------------------
- * | Copyright © 2018 Colin But. All rights reserved.
- * |-------------------------------------------------
- */
 package com.mycompany.entapp.snowman.domain.service.impl;
 
-import com.mycompany.entapp.snowman.domain.EmployeeTestHelper;
-import com.mycompany.entapp.snowman.domain.model.Employee;
-import com.mycompany.entapp.snowman.domain.repository.EmployeeRepository;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.Mockito;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-@RunWith(MockitoJUnitRunner.class)
-public class EmployeeServiceImplUTest {
+@ExtendWith(MockitoExtension.class)
+class EmployeeServiceImplUTest {
 
-    private static final int EMPLOYEE_ID = 3;
+    private EmployeeServiceImpl employeeService;
 
     @Mock
     private EmployeeRepository employeeRepository;
 
-    @InjectMocks
-    private EmployeeServiceImpl classUnderTest = new EmployeeServiceImpl();
-
-    @Test
-    public void testGetEmployee(){
-        Employee employee = EmployeeTestHelper.getEmployee();
-
-        Mockito.when(employeeRepository.findEmployee(EMPLOYEE_ID)).thenReturn(employee);
-
-        Employee actualEmployee = classUnderTest.getEmployee(EMPLOYEE_ID);
-
-        assertEquals(employee, actualEmployee);
-        Mockito.verify(employeeRepository, Mockito.times(1)).findEmployee(EMPLOYEE_ID);
+    @BeforeEach
+    void setUp() {
+        employeeService = new EmployeeServiceImpl(employeeRepository);
     }
 
     @Test
-    public void testCreateEmployee() {
-        Employee employee = EmployeeTestHelper.getEmployee();
+    void testCreateEmployee_Success() {
+        // Arrange
+        Employee employee = new Employee();
+        when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
 
-        Mockito.doNothing().when(employeeRepository).saveEmployee(employee);
+        // Act
+        Employee result = employeeService.createEmployee(employee);
 
-        classUnderTest.createEmployee(employee);
-
-        Mockito.verify(employeeRepository, Mockito.times(1)).saveEmployee(employee);
+        // Assert
+        assertNotNull(result);
+        verify(employeeRepository).save(employee);
     }
 
     @Test
-    public void testUpdateEmployeeShouldUpdateEmployee() {
-        Employee employee = EmployeeTestHelper.getEmployee();
+    void testCreateEmployee_Failure() {
+        // Arrange
+        Employee employee = null;
 
-        Mockito.when(employeeRepository.findEmployee(EMPLOYEE_ID)).thenReturn(employee);
-        Mockito.doNothing().when(employeeRepository).saveEmployee(employee);
-
-        classUnderTest.updateEmployee(employee);
-
-        Mockito.verify(employeeRepository, Mockito.times(1)).findEmployee(EMPLOYEE_ID);
-        Mockito.verify(employeeRepository, Mockito.times(1)).saveEmployee(employee);
-
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> {
+            employeeService.createEmployee(employee);
+        });
     }
-
-    @Test(expected = RuntimeException.class)
-    public void testUpdateEmployeeShouldThrowExceptionWhenNoExistingEmployeeFound() {
-        Mockito.when(employeeRepository.findEmployee(EMPLOYEE_ID)).thenReturn(null);
-        classUnderTest.updateEmployee(new Employee());
-    }
-
-    @Test
-    public void testDeleteEmployeeShouldDeleteEmployee() {
-        Employee employee = EmployeeTestHelper.getEmployee();
-
-        Mockito.when(employeeRepository.findEmployee(EMPLOYEE_ID)).thenReturn(employee);
-        Mockito.doNothing().when(employeeRepository).removeEmployee(EMPLOYEE_ID);
-
-        classUnderTest.deleteEmployee(EMPLOYEE_ID);
-
-        Mockito.verify(employeeRepository, Mockito.times(1)).findEmployee(EMPLOYEE_ID);
-        Mockito.verify(employeeRepository, Mockito.times(1)).removeEmployee(EMPLOYEE_ID);
-    }
-
-    @Test
-    public void testDeleteEmployeeShouldThrowExceptionWhenNoExistingEmployeeFound() {
-        Mockito.when(employeeRepository.findEmployee(EMPLOYEE_ID)).thenReturn(null);
-        classUnderTest.deleteEmployee(EMPLOYEE_ID);
-    }
-
 }

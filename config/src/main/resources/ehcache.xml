@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="ehcache.xsd"
+         updateCheck="true"
+         monitoring="autodetect"
+         dynamicConfig="true">
+
+    <diskStore path="java.io.tmpdir/ehcache"/>
+
+    <!-- Default cache configuration -->
+    <defaultCache
+        eternal="false"
+        maxEntriesLocalHeap="1000"
+        timeToIdleSeconds="300"
+        timeToLiveSeconds="600"
+        memoryStoreEvictionPolicy="LRU"
+        transactionalMode="off">
+        <persistence strategy="none"/>
+    </defaultCache>
+
+    <!-- Specific cache configurations can be added here -->
+    <cache name="rolesCache"
+           eternal="false"
+           maxEntriesLocalHeap="500"
+           timeToIdleSeconds="600"
+           timeToLiveSeconds="1200"
+           memoryStoreEvictionPolicy="LRU">
+        <persistence strategy="none"/>
+    </cache>
+
+    <cache name="privilegesCache"
+           eternal="false"
+           maxEntriesLocalHeap="500"
+           timeToIdleSeconds="600"
+           timeToLiveSeconds="1200"
+           memoryStoreEvictionPolicy="LRU">
+        <persistence strategy="none"/>
+    </cache>
+</ehcache>

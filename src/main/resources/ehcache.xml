@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="http://www.ehcache.org/ehcache.xsd"
+         updateCheck="true"
+         monitoring="autodetect"
+         dynamicConfig="true">
+
+    <defaultCache
+        eternal="false"
+        overflowToDisk="false"
+        timeToIdleSeconds="300"
+        timeToLiveSeconds="600"
+        maxEntriesLocalHeap="1000"
+        memoryStoreEvictionPolicy="LRU"/>
+
+    <cache name="clientCache"
+           eternal="false"
+           overflowToDisk="false"
+           timeToIdleSeconds="300"
+           timeToLiveSeconds="600"
+           maxEntriesLocalHeap="500"
+           memoryStoreEvictionPolicy="LRU"/>
+
+    <cache name="userCache"
+           eternal="false"
+           overflowToDisk="false"
+           timeToIdleSeconds="300"
+           timeToLiveSeconds="600"
+           maxEntriesLocalHeap="500"
+           memoryStoreEvictionPolicy="LRU"/>
+</ehcache>
