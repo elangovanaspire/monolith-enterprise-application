@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: roles-service
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 22002
+
+# Security Configuration
+security:
+  jwt:
+    # Disable signature verification for development (remove in production)
+    disable-signature-verification: true
+    public-key:
+      algorithm: RSA
+
+  # Excluded URLs from authentication
+  excluded-urls:
+    - /api-docs/**
+    - /swagger-ui/**
+    - /swagger-ui.html
+    - /swagger-resources/**
+    - /webjars/**
+    - /ping/**
+    - /roles/RWMS
+
+  # Roles API Configuration
+  roles-api:
+    url: https://rwmssvc-ptspicking-dev.rosnonprod.com/roles/RWMS
+    client-id: ${ROLES_API_CLIENT_ID:default-client-id}
+    client-secret: ${ROLES_API_CLIENT_SECRET:default-client-secret}
+
+# Application-specific Configuration
+application:
+  environment: DEV
+  systemIdentifierPrefix: wms
+  systemIdentifier: wmsdev
+
+# Caching Configuration
+cache:
+  enabled: true
+  privileges:
+    cache-name: rolesToPrivilegeMappingCache
+
+# Jasypt Encryption Configuration
+jasypt:
+  encryptor:
+    password: salting
+    algorithm: PBEWithMD5AndDES
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator
+
+# Logging Configuration
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+
+# Additional Profiles can be added here for UAT, PROD, etc.
+---
+spring:
+  config:
+    activate:
+      on-profile: uat
+  application:
+    name: roles-service-uat
+
+application:
+  environment: UAT
+  systemIdentifier: wmsuat
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  application:
+    name: roles-service-prod
+
+application:
+  environment: PROD
+  systemIdentifier: wmsprod
