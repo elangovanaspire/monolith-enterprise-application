@@ -1,0 +1,18 @@
+[
+    {
+        "id": "R1",
+        "name": "Validate Input Length",
+        "enabled": true,
+        "type": "ERROR",
+        "condition": "input.length() > 0 && input.length() <= 255",
+        "message": "Input length must be between 1 and 255 characters"
+    },
+    {
+        "id": "R2",
+        "name": "Validate Numeric Range",
+        "enabled": true,
+        "type": "ERROR", 
+        "condition": "value >= 0 && value <= 1000",
+        "message": "Value must be between 0 and 1000"
+    }
+]

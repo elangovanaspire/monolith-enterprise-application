@@ -1,0 +1,116 @@
+spring:
+  profiles:
+    active: dev
+
+  application:
+    name: monolith-enterprise-application
+
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/ORCLPDB1
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: enterprise-service-pool
+      max-lifetime: 600000
+      connection-timeout: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        proc:
+          param_null_passing: true
+
+  security:
+    jwt:
+      disable-signature-verification: true
+      public-key:
+        algorithm: RSA
+
+  cache:
+    type: ehcache
+    ehcache:
+      config: classpath:ehcache.xml
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    org.springframework: WARN
+    com.mycompany: DEBUG
+
+application:
+  environment: DEFAULT
+  systemIdentifierPrefix: enterprise
+  systemIdentifier: enterprisedev
+
+springdoc:
+  api-docs:
+    path: /api-docs
+    version: OPENAPI_3_0
+  swagger-ui:
+    path: /swagger-ui.html
+
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD}
+    algorithm: PBEWithMD5AndDES
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:oracle:thin:@dev-db-server:1521/DEVPDB
+    username: ${DEV_DB_USERNAME}
+    password: ${DEV_DB_PASSWORD}
+  jpa:
+    show-sql: true
+
+application:
+  environment: DEV
+  systemIdentifier: enterprisedev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: uat
+  datasource:
+    url: jdbc:oracle:thin:@uat-db-server:1521/UATPDB
+    username: ${UAT_DB_USERNAME}
+    password: ${UAT_DB_PASSWORD}
+
+application:
+  environment: UAT
+  systemIdentifier: enterpriseuat
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:oracle:thin:@prod-db-server:1521/PRODPDB
+    username: ${PROD_DB_USERNAME}
+    password: ${PROD_DB_PASSWORD}
+  jpa:
+    show-sql: false
+
+application:
+  environment: PROD
+  systemIdentifier: enterpriseprod

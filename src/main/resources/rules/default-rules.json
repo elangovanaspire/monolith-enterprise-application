@@ -1,0 +1,28 @@
+{
+    "rules": [
+        {
+            "id": "R1",
+            "name": "Validate Location ID",
+            "enabled": true,
+            "type": "ERROR",
+            "condition": "locationId == null || locationId.isEmpty()",
+            "message": "Location ID cannot be null or empty"
+        },
+        {
+            "id": "R2", 
+            "name": "Validate Facility ID",
+            "enabled": true,
+            "type": "ERROR", 
+            "condition": "facilityId == null || facilityId.length() < 3",
+            "message": "Facility ID must be at least 3 characters long"
+        },
+        {
+            "id": "R3",
+            "name": "Validate User Permissions",
+            "enabled": true, 
+            "type": "WARN",
+            "condition": "userRole == null || !userRole.hasRequiredPermissions()",
+            "message": "User lacks required permissions for this operation"
+        }
+    ]
+}
